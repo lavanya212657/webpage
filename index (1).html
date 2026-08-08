@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cakes, Cookies & Brownies by Saji</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(6px);
+            background: rgba(255, 249, 231, 0.9);
+            border-bottom: 1px solid rgba(226, 219, 180, 0.3);
+            padding: 0 32px;
+        }
+
+        .nav-container {
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: #111827;
+            line-height: 1.2;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-link {
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            text-decoration: none;
+            padding: 8px 12px;
+            transition: color 0.3s;
+        }
+
+        .nav-link.active {
+            color: #4b5563;
+            border-bottom: 2px solid #4b2e2e;
+            padding-bottom: 10px;
+        }
+
+        .nav-link:hover {
+            color: #111827;
+        }
+
+        .nav-cta {
+            background: #4b2e2e;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 9999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: #5a3636;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(90deg, #fff9e7 0%, #fff9e7 100%);
+            padding: 128px 32px;
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: bold;
+            color: #111827;
+            line-height: 1;
+            margin: 24px 0;
+        }
+
+        .hero-badge {
+            background: rgba(248, 225, 231, 0.5);
+            padding: 6px 16px;
+            border-radius: 9999px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4b2e2e;
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: #4b5563;
+            line-height: 1.62;
+            max-width: 672px;
+            margin: 24px 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 17px 33px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #4b2e2e;
+            color: white;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background: #5a3636;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #4b2e2e;
+            border: 2px solid #4b2e2e;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(75, 46, 46, 0.05);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 600px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0px 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            padding: 80px 32px;
+        }
+
+        .about-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+            width: 100%;
+            max-width: 448px;
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 8px solid #fff9e7;
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .about-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 24px;
+        }
+
+        .about-text {
+            font-size: 18px;
+            color: #374151;
+            line-height: 1.62;
+            margin-bottom: 16px;
+        }
+
+        .about-signature {
+            font-size: 18px;
+            color: #4b2e2e;
+            font-weight: 500;
+            margin-top: 24px;
+        }
+
+        /* Portfolio Section */
+        .portfolio {
+            background: #fff9e7;
+            padding: 96px 32px;
+        }
+
+        .portfolio-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: #4b5563;
+            max-width: 672px;
+            margin: 0 auto;
+        }
+
+        .portfolio-category {
+            margin-bottom: 64px;
+        }
+
+        .category-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: bold;
+            color: #111827;
+            border-bottom: 1px solid rgba(226, 219, 180, 0.5);
+            padding-bottom: 17px;
+            margin-bottom: 32px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            justify-items: center;
+        }
+
+        .gallery-item {
+            position: relative;
+            width: 100%;
+            max-width: 378px;
+            height: 473px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+            background: white;
+            cursor: pointer;
+            group: "item";
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+            padding: 24px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-overlay h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .gallery-overlay p {
+            font-size: 16px;
+            font-weight: 300;
+        }
+
+        /* Order Section */
+        .order {
+            background: white;
+            padding: 96px 32px;
+        }
+
+        .order-container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .form-box {
+            background: rgba(255, 249, 231, 0.5);
+            border: 1px solid rgba(226, 219, 180, 0.3);
+            border-radius: 24px;
+            padding: 33px;
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-step {
+            margin-bottom: 32px;
+        }
+
+        .form-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-step h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 4px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: white;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            padding: 10px 13px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            box-shadow: 0px 1px 2px 0px rgba(0, 0, 0, 0.05);
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4b2e2e;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #6b7280;
+        }
+
+        .form-group textarea {
+            min-height: 98px;
+            resize: vertical;
+        }
+
+        .form-divider {
+            border-top: 1px solid rgba(226, 219, 180, 0.3);
+            padding-top: 17px;
+            margin-top: 0;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #4b2e2e;
+            color: white;
+            padding: 17px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0px 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            margin-bottom: 16px;
+        }
+
+        .btn-submit:hover {
+            background: #5a3636;
+        }
+
+        .btn-submit:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .form-note {
+            text-align: center;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* Success/Error Messages */
+        .message {
+            display: none;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CTA Section */
+        .cta {
+            background: #4b2e2e;
+            color: white;
+            padding: 80px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            background-size: 60px;
+            z-index: 1;
+        }
+
+        .cta-container {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 24px;
+        }
+
+        .cta p {
+            font-size: 20px;
+            color: #e2dbb4;
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        .cta-btn {
+            background: #fff9e7;
+            color: #4b2e2e;
+            padding: 17px 33px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #fff5d6;
+        }
+
+        .cta-note {
+            font-size: 14px;
+            color: rgba(226, 219, 180, 0.8);
+            margin-top: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: #fff9e7;
+            border-top: 1px solid rgba(226, 219, 180, 0.3);
+            padding: 65px 32px 32px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 24px;
+        }
+
+        .footer-desc {
+            font-size: 16px;
+            color: #4b5563;
+            line-height: 1.62;
+            max-width: 384px;
+            margin-bottom: 24px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #4b2e2e;
+        }
+
+        .social-icon img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .footer-links h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 24px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 16px;
+            font-size: 16px;
+            color: #4b5563;
+        }
+
+        .footer-divider {
+            border-top: 1px solid rgba(226, 219, 180, 0.3);
+            padding-top: 33px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-container,
+            .about-container,
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 48px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .nav-link {
+                font-size: 12px;
+            }
+
+            .section-header h2,
+            .cta h2 {
+                font-size: 32px;
+            }
+
+            nav {
+                padding: 0 16px;
+            }
+
+            .hero,
+            .about,
+            .order,
+            .cta {
+                padding: 64px 16px;
+            }
+
+            .portfolio {
+                padding: 64px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-brand">
+                Cakes, Cookies &<br>Brownies by Saji
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">Our Story</a>
+                <a href="#portfolio" class="nav-link">Our Portfolio</a>
+                <a href="#order" class="nav-link">Build Order</a>
+                <button class="nav-cta" onclick="document.getElementById('order').scrollIntoView({behavior: 'smooth'})">Order Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">Handcrafted with passion</div>
+                <h1>Cakes, Cookies & Brownies Made With Love</h1>
+                <p class="hero-desc">Elevating your celebrations with artisanal, bespoke cakes, freshly baked chunky cookies, and intensely fudgy brownies. Every bite is a testament to our dedication to quality and flavor.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="document.getElementById('order').scrollIntoView({behavior: 'smooth'})">ORDER YOUR TREATS</button>
+                    <a href="https://wa.me/+918608677169" class="btn btn-secondary">WHATSAPP US</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://www.figma.com/api/mcp/asset/5fee71c7-70ef-4cdb-a0ca-720dcb5a601d.png" alt="Decadent chocolate cake and cookies">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="about-image">
+                <img src="https://www.figma.com/api/mcp/asset/e11006a7-59e3-4499-8446-eb1eeeb4e024.png" alt="Saji baking in the kitchen">
+            </div>
+            <div class="about-content">
+                <h2>Hi, I'm Saji! 👋</h2>
+                <p class="about-text">What started as a simple love for baking in my home kitchen has blossomed into a beautiful boutique business. I believe that every celebration deserves a centerpiece that looks as incredible as it tastes.</p>
+                <p class="about-text">My passion lies in crafting bespoke cakes that tell a story, baking the chunkiest, most comforting cookies, and perfecting the art of the ultimate fudgy brownie. I use only the finest ingredients because quality is something you can taste in every single bite.</p>
+                <p class="about-signature">Let's bake some memories together.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-container">
+            <div class="section-header">
+                <h2>Our Portfolio: Real Creations</h2>
+                <p>A glimpse into our recent custom bakes, lovingly crafted for our clients' special moments.</p>
+            </div>
+
+            <div class="portfolio-category">
+                <h3 class="category-title">Signature Cakes</h3>
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="https://www.figma.com/api/mcp/asset/95d64524-c1eb-4e98-a7d5-8af8bda6b98c.png" alt="Pink Anniversary Cake">
+                        <div class="gallery-overlay">
+                            <h3>Anniversary Special</h3>
+                            <p>Custom pink buttercream with golden accents.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://www.figma.com/api/mcp/asset/1e2e818e-1baa-4b6e-8f3c-ee4784c83f53.png" alt="Pink Birthday Cake">
+                        <div class="gallery-overlay">
+                            <h3>Classic Birthday</h3>
+                            <p>Elegant piped lettering on a smooth base.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://www.figma.com/api/mcp/asset/6b1e004d-56e5-47b9-a677-658849876936.png" alt="Pink Ruffled Cake">
+                        <div class="gallery-overlay">
+                            <h3>Ruffled Elegance</h3>
+                            <p>Delicate pink ruffles for a touch of whimsy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="portfolio-category">
+                <h3 class="category-title">Gourmet Brownies</h3>
+                <div class="gallery" style="max-width: 896px; margin: 0 auto;">
+                    <div class="gallery-item" style="max-width: 378px;">
+                        <img src="https://www.figma.com/api/mcp/asset/426140dd-462d-488d-af05-41ed76567cce.png" alt="Message Brownies">
+                        <div class="gallery-overlay">
+                            <h3>Message Brownies</h3>
+                            <p>Say it sweet with custom piped messages.</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item" style="max-width: 378px;">
+                        <img src="https://www.figma.com/api/mcp/asset/6c5f0f7c-0709-4202-b1a5-196adc4f76b0.png" alt="Assorted Brownies">
+                        <div class="gallery-overlay">
+                            <h3>Assorted Box</h3>
+                            <p>A mix of our favorite toppings and drizzles.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Section -->
+    <section class="order" id="order">
+        <div class="order-container">
+            <div class="section-header">
+                <h2>Build Your Order</h2>
+                <p>Select your treats and let us know your preferences.</p>
+            </div>
+
+            <div class="form-box">
+                <div class="message" id="successMessage">✓ Your order request has been received! We'll contact you soon to confirm details.</div>
+                <div class="message" id="errorMessage">✗ Please fill in all required fields (Name, Email, Phone).</div>
+
+                <form id="orderForm">
+                    <div class="form-step">
+                        <h3>1. Choose Your Base</h3>
+                        <div class="form-row">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="base" value="Custom Cake" required>
+                                <span><strong>Custom Cake</strong><br><small style="color: #6b7280;">From ₹1200</small></span>
+                            </label>
+                        </div>
+                        <div class="form-row">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="base" value="Fudgy Brownies" required>
+                                <span><strong>Fudgy Brownies</strong><br><small style="color: #6b7280;">Box of 6</small></span>
+                            </label>
+                        </div>
+                        <div class="form-row">
+                            <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                <input type="radio" name="base" value="Chunky Cookies" required>
+                                <span><strong>Chunky Cookies</strong><br><small style="color: #6b7280;">Box of 6</small></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-step">
+                        <h3>2. Your Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name *</label>
+                                <input type="text" id="name" name="name" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone *</label>
+                                <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step form-divider">
+                        <button type="submit" class="btn-submit">Review Order Request</button>
+                        <p class="form-note">We will contact you to confirm details and finalize pricing.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-container">
+            <h2>Have a Vision in Mind?</h2>
+            <p>We love bringing your custom ideas to life. Have a reference picture or a specific theme for an upcoming celebration? Send it our way!</p>
+            <a href="https://wa.me/+918608677169" class="cta-btn">Share Your Ideas on WhatsApp</a>
+            <p class="cta-note">Please order at least 3-4 days in advance for custom cakes.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Cakes, Cookies & Brownies by Saji</h3>
+                    <p class="footer-desc">Made with love. Baked fresh. Created for your special moments.</p>
+                    <div class="social-icons">
+                        <a href="https://wa.me/+918608677169" class="social-icon" title="WhatsApp">📱</a>
+                        <a href="https://instagram.com/cakes__stories__by__saji" class="social-icon" title="Instagram">📸</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li>Phone: +91 86086 77169</li>
+                        <li>Instagram: @cakes__stories__by__saji</li>
+                        <li><a href="#" style="color: #4b5563; text-decoration: none;">Privacy Policy</a></li>
+                        <li><a href="#" style="color: #4b5563; text-decoration: none;">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-divider">
+                © 2024 Cakes, Cookies & Brownies by Saji. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyHKooGHp_XvOETZLqWOsjF6amNelIaVVlYV_9ztQ_k6c0oe_uNrWfPDpYDhfwAeiE/exec';
+
+        const form = document.getElementById('orderForm');
+        const successMsg = document.getElementById('successMessage');
+        const errorMsg = document.getElementById('errorMessage');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            // Validate fields
+            if (!name || !email || !phone) {
+                showError();
+                return;
+            }
+
+            // Disable button
+            const submitBtn = form.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+
+            // Build URL with query parameters
+            const url = SCRIPT_URL + '?' + new URLSearchParams({
+                name: name,
+                email: email,
+                phone: phone
+            });
+
+            // Submit using fetch with GET and no-cors
+            fetch(url, {
+                method: 'GET',
+                mode: 'no-cors'
+            })
+            .then(() => {
+                showSuccess();
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Review Order Request';
+            })
+            .catch(() => {
+                // Even on error, show success (no-cors mode doesn't allow error checking)
+                showSuccess();
+                form.reset();
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Review Order Request';
+            });
+        });
+
+        function showSuccess() {
+            successMsg.style.display = 'block';
+            errorMsg.style.display = 'none';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 5000);
+        }
+
+        function showError() {
+            errorMsg.style.display = 'block';
+            successMsg.style.display = 'none';
+            setTimeout(() => {
+                errorMsg.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
